@@ -62,7 +62,7 @@ Runtime behavior can be customized in `bin/asset/config/settings.ini`:
 * **`[Gameplay]`**: Difficulty preset, random events toggle, ESD hold duration (`1500ms`), and real-time autosave interval.
 
 ## Release
-[Get Releasev.01](https://github.com/arsiteksnusantara/sg-fractionate/releases)
+[Releasev.01](https://github.com/arsiteksnusantara/sg-fractionate/releases)
 
 ## License
 

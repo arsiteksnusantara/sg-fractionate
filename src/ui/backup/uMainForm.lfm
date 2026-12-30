@@ -26,21 +26,25 @@ object MainForm: TMainForm
       Caption = 'Application'
       object mnTerminate: TMenuItem
         Caption = 'Exit'
+        OnClick = mnTerminateClick
       end
     end
     object MenuItem2: TMenuItem
       Caption = 'Help'
       object MenuItem3: TMenuItem
         Caption = 'Tutorial ID'
+        OnClick = MenuItem3Click
       end
       object mnHelp: TMenuItem
         Caption = 'Tutorial EN'
+        OnClick = mnHelpClick
       end
       object Separator1: TMenuItem
         Caption = '-'
       end
       object mnAbout: TMenuItem
         Caption = 'About Me'
+        OnClick = mnAboutClick
       end
     end
   end

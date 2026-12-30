@@ -6,7 +6,7 @@ interface
 
 uses
   Classes, SysUtils, Types, Math, Graphics, Controls, Forms, Dialogs,
-  ExtCtrls, StdCtrls, LCLType, Menus,
+  ExtCtrls, StdCtrls, LCLType, Menus, LCLIntf,
   uConstants, uTypes, uAppConfig, uCommandQueue, uStateSnapshot,
   uDatabaseManager, uScenarioLoader, uSaveLoadManager,
   uSimEngine, uSimThread, uAudioManager,  UnitAbout,
@@ -57,7 +57,10 @@ type
     procedure FormCloseQuery(Sender: TObject; var CanClose: Boolean);
     procedure FormDestroy(Sender: TObject);
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
+    procedure MenuItem3Click( Sender: TObject) ;
     procedure mnAboutClick( Sender: TObject) ;
+    procedure mnHelpClick( Sender: TObject) ;
+    procedure mnTerminateClick( Sender: TObject) ;
   private
     FDpi: TDpiContext;
     FSettings: TAppSettings;
@@ -241,6 +244,7 @@ begin
 
   BuildLayout;
   BootstrapSubsystems;
+  WindowState:=wsMaximized;
 end;
 
 procedure TMainForm.ConfigureSplitter(ASplitter: TSplitter);
@@ -585,11 +589,27 @@ begin
     FForceUIRefresh := True;
 end;
 
+procedure TMainForm.MenuItem3Click( Sender: TObject) ;
+begin
+  OpenDocument(ExtractFilePath(Application.ExeName) + 'asset\help\Fractionate_TutorialID.pdf');
+end;
+
 procedure TMainForm.mnAboutClick( Sender: TObject) ;
 begin
 
   FormAbout.ShowModal;
 
+end;
+
+procedure TMainForm.mnHelpClick( Sender: TObject) ;
+begin
+    OpenDocument(ExtractFilePath(Application.ExeName) + 'asset\help\Fractionate_TutorialEN.pdf');
+end;
+
+procedure TMainForm.mnTerminateClick( Sender: TObject) ;
+begin
+  FormDestroy(sender);
+  Application.Terminate;
 end;
 
 procedure TMainForm.PerformQuickSave;
